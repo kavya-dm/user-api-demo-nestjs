@@ -1,13 +1,15 @@
 import { Module } from '@nestjs/common';
-import { UsersModule } from './users/users.module';
-
-console.log('📘 AppModule file loaded');
+import { DatabaseModule } from './database/database.module';
+import { UsersController } from './users/users.controller';
+import { UsersService } from './users/users.service';
+import { ConfigModule } from './config/config.module';
 
 @Module({
-  imports: [UsersModule],
+  imports: [
+    ConfigModule,                 // ConfigService is now global
+    DatabaseModule.forRootAsync(), // Can inject ConfigService
+  ],
+  controllers: [UsersController],
+  providers: [UsersService],
 })
-export class AppModule {
-  constructor() {
-    console.log('AppModule constructor executed');
-  }
-}
+export class AppModule {}
